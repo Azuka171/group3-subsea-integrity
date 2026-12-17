@@ -15,7 +15,7 @@ app = FastAPI(
 )
 
 # Permanent SQLite database for inspection findings
-DATABASE_PATH = "inspection_findings.db"
+DATABASE_PATH = os.getenv("DATABASE_PATH", "inspection_findings.db")
 
 def get_database_connection():
     connection = sqlite3.connect(DATABASE_PATH)
